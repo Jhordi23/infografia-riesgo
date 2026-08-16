@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El futuro de la gestión del riesgo operacional — Infografía interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F141C;
+    --panel: #1A212B;
+    --panel-alt: #212A38;
+    --amber: #E2A63B;
+    --teal: #4CB8AC;
+    --text: #EDEEF2;
+    --muted: #8B96A6;
+    --line: rgba(237,238,242,0.10);
+    --line-strong: rgba(237,238,242,0.18);
+    --radius: 14px;
+    --display: 'Fraunces', serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before{
+    content:"";
+    position: fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  a{ color: var(--teal); }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background: var(--amber); display:inline-block; }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .hero h1{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.08;
+    margin: 18px 0 20px;
+    max-width: 16ch;
+  }
+  .hero h1 em{ font-style: italic; color: var(--teal); }
+  .hero p.lede{
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 62ch;
+    margin: 0 0 8px;
+  }
+  .source-line{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  .source-line a{ color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- SIGNATURE TOGGLE WIDGET ---------- */
+  .console{
+    margin-top: 40px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px 24px;
+  }
+  .console-head{
+    display:flex; align-items:center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    margin-bottom: 18px;
+  }
+  .console-title{ font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .toggle{
+    display:inline-flex; align-items:center; background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px; gap: 2px;
+  }
+  .toggle button{
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.03em;
+    border: none; background: transparent; color: var(--muted);
+    padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+  }
+  .toggle button:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; }
+  .toggle button[aria-pressed="true"]{ background: var(--panel-alt); color: var(--text); }
+  #stateLegacy[aria-pressed="true"]{ box-shadow: inset 0 0 0 1px var(--amber); color: var(--amber); }
+  #stateNext[aria-pressed="true"]{ box-shadow: inset 0 0 0 1px var(--teal); color: var(--teal); }
+
+  .rows{ display: grid; gap: 10px; }
+  .row{
+    display:grid; grid-template-columns: 22px 1fr auto; align-items:center; gap: 14px;
+    padding: 13px 14px; border-radius: 10px; background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .indicator{ width:10px; height:10px; border-radius:50%; background: #4B5361; justify-self:center; }
+  .row .label{ font-size: 14.5px; }
+  .row .label small{ display:block; color: var(--muted); font-size: 12.5px; margin-top: 2px; font-family: var(--mono); }
+  .row .metric{ font-family: var(--mono); font-size: 13px; color: var(--muted); text-align:right; white-space:nowrap; }
+
+  .mode-legacy .indicator{ background:#4B5361; }
+  .mode-next .indicator{ background: var(--teal); box-shadow: 0 0 0 4px rgba(76,184,172,0.15); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+  @media (prefers-reduced-motion: reduce){ .mode-next .indicator{ animation: none; } }
+
+  /* ---------- TABS ---------- */
+  nav.tabs{
+    position: sticky; top:0; z-index: 5;
+    background: rgba(15,20,28,0.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  .tabs-inner{ display:flex; gap: 4px; overflow-x:auto; padding: 14px 0; }
+  .tab-btn{
+    font-family: var(--mono); font-size: 13px; white-space: nowrap;
+    background: transparent; border: 1px solid var(--line); color: var(--muted);
+    padding: 10px 16px; border-radius: 999px; cursor: pointer; flex: 0 0 auto;
+    transition: all .2s ease;
+  }
+  .tab-btn:focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; }
+  .tab-btn[aria-selected="true"]{ background: var(--panel); color: var(--text); border-color: var(--line-strong); }
+  .tab-btn .letter{ color: var(--amber); margin-right: 6px; }
+
+  /* ---------- SECTIONS ---------- */
+  main{ padding: 48px 0 90px; }
+  section.panel{ display:none; }
+  section.panel.active{ display:block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform: translateY(0);} }
+  @media (prefers-reduced-motion: reduce){ section.panel.active{ animation:none; } }
+
+  h2.panel-title{
+    font-family: var(--display); font-weight:600; font-size: clamp(24px,3vw,32px);
+    margin: 0 0 6px;
+  }
+  p.panel-intro{ color: var(--muted); max-width: 68ch; margin: 0 0 32px; }
+
+  /* timeline (section A) */
+  .timeline{ display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 34px; }
+  .tl-item{ border-left: 2px solid var(--line-strong); padding-left: 16px; }
+  .tl-year{ font-family: var(--mono); color: var(--amber); font-size: 13px; }
+  .tl-text{ font-size: 14.5px; margin-top: 6px; color: var(--text); }
+
+  /* stat cards */
+  .stats{ display:grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-bottom: 8px; }
+  .stat-card{ background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .stat-num{ font-family: var(--display); font-size: 40px; font-weight:600; color: var(--teal); }
+  .stat-label{ font-size: 13.5px; color: var(--muted); margin-top:6px; }
+
+  /* grid cards generic (dificultades) */
+  .grid-cards{ display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+  .card{ background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .card .idx{ font-family: var(--mono); font-size: 12px; color: var(--amber); }
+  .card h3{ font-family: var(--body); font-weight:600; font-size: 15.5px; margin: 8px 0 8px; }
+  .card p{ font-size: 14px; color: var(--muted); margin:0; }
+
+  .note-box{
+    margin-top: 20px; border-left: 3px solid var(--amber); background: var(--panel);
+    padding: 16px 20px; border-radius: 0 10px 10px 0; font-size: 14px; color: var(--muted);
+  }
+  .note-box strong{ color: var(--text); }
+
+  /* pillars (section C) as details/summary */
+  .pillars{ display:grid; gap: 14px; }
+  details.pillar{ background: var(--panel); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; }
+  details.pillar summary{
+    list-style:none; cursor:pointer; padding: 18px 22px; display:flex; align-items:center; gap: 16px;
+  }
+  details.pillar summary::-webkit-details-marker{ display:none; }
+  .pillar-num{ font-family: var(--mono); color: var(--bg); background: var(--teal); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; flex:0 0 auto; }
+  .pillar-title{ font-weight:600; font-size:15.5px; flex:1; }
+  .chev{ color: var(--muted); transition: transform .25s ease; font-family: var(--mono); }
+  details.pillar[open] .chev{ transform: rotate(45deg); }
+  .pillar-body{ padding: 0 22px 22px 68px; }
+  .pillar-body ul{ margin:0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .pillar-body li{ margin-bottom: 7px; }
+  .pillar-body li::marker{ color: var(--teal); }
+
+  /* recomendaciones */
+  .reco-list{ display:grid; gap: 12px; }
+  .reco{ display:grid; grid-template-columns: 26px 1fr; gap: 14px; background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 16px 18px; align-items:start; }
+  .reco .mark{ width:20px; height:20px; border-radius:6px; border: 1.5px solid var(--amber); margin-top:1px; }
+  .reco p{ margin:0; font-size:14.5px; }
+  .reco p strong{ display:block; font-size: 14.5px; margin-bottom:3px; }
+
+  /* footer / integrantes */
+  footer{ border-top: 1px solid var(--line); padding: 40px 0 60px; }
+  .team-box{ background: var(--panel); border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 22px 24px; }
+  .team-box .eyebrow{ margin-bottom: 10px; }
+  .team-names{ font-family: var(--display); font-size: 19px; color: var(--text); }
+  .team-names .placeholder{ color: var(--muted); font-style: italic; }
+  .cite{ margin-top: 26px; font-size: 12.5px; color: var(--muted); font-family: var(--mono); line-height:1.7; }
+
+  @media (max-width: 760px){
+    .timeline, .grid-cards, .stats{ grid-template-columns: 1fr; }
+    .pillar-body{ padding-left: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><span class="dot"></span>Caso McKinsey &middot; Risk &amp; Resilience &middot; abril 2020</span>
+    <h1>El futuro de la gestión del <em>riesgo operacional</em> en servicios financieros</h1>
+    <p class="lede">Nuevas tecnologías, más datos y nuevos modelos de negocio están obligando a la banca a repensar cómo detecta, mide y gestiona el riesgo no financiero — pasando de controles manuales y retrospectivos a monitoreo en tiempo real basado en datos.</p>
+    <p class="source-line">Fuente: Joseba Eceiza, Ida Kristensen, Dmitry Krivin, Hamid Samandari y Olivia White, <a href="https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/the-future-of-operational-risk-management-in-financial-services" target="_blank" rel="noopener">"The future of operational-risk management in financial services"</a>, McKinsey &amp; Company, abril 2020.</p>
+
+    <div class="console">
+      <div class="console-head">
+        <span class="console-title">PANEL DE INDICADORES &middot; simulación ilustrativa</span>
+        <div class="toggle" role="group" aria-label="Comparar modelo de gestión">
+          <button id="stateLegacy" type="button" aria-pressed="true">Modelo tradicional</button>
+          <button id="stateNext" type="button" aria-pressed="false">Próxima generación</button>
+        </div>
+      </div>
+      <div id="rows" class="rows mode-legacy">
+        <div class="row">
+          <span class="indicator"></span>
+          <span class="label">Antilavado de activos (AML)<small>detección de alertas</small></span>
+          <span class="metric" data-legacy="Revisión manual · ~96% falsos positivos" data-next="Machine learning · falsos positivos a la baja">Revisión manual · ~96% falsos positivos</span>
+        </div>
+        <div class="row">
+          <span class="indicator"></span>
+          <span class="label">Riesgo de conducta<small>fuerza comercial</small></span>
+          <span class="metric" data-legacy="Autoevaluaciones periódicas" data-next="Monitoreo continuo de patrones">Autoevaluaciones periódicas</span>
+        </div>
+        <div class="row">
+          <span class="indicator"></span>
+          <span class="label">Ciberriesgo<small>señales de amenaza</small></span>
+          <span class="metric" data-legacy="Reglas estáticas predefinidas" data-next="Detección de amenazas en tiempo real">Reglas estáticas predefinidas</span>
+        </div>
+        <div class="row">
+          <span class="indicator"></span>
+          <span class="label">Riesgo de terceros<small>proveedores críticos</small></span>
+          <span class="metric" data-legacy="Cuestionarios anuales" data-next="Indicadores dinámicos de exposición">Cuestionarios anuales</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones de la infografía">
+    <div class="tabs-inner" id="tabsInner">
+      <button class="tab-btn" data-target="panelA" aria-selected="true"><span class="letter">a)</span>Aspectos principales</button>
+      <button class="tab-btn" data-target="panelB" aria-selected="false"><span class="letter">b)</span>Dificultades</button>
+      <button class="tab-btn" data-target="panelC" aria-selected="false"><span class="letter">c)</span>Gestión del riesgo</button>
+      <button class="tab-btn" data-target="panelD" aria-selected="false"><span class="letter">d)</span>Recomendaciones</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- A. ASPECTOS PRINCIPALES -->
+    <section class="panel active" id="panelA">
+      <h2 class="panel-title">a) Aspectos principales</h2>
+      <p class="panel-intro">El riesgo operacional es una disciplina joven: solo se independizó como categoría propia hace dos décadas, y desde entonces su gestión ha pasado por tres momentos claramente marcados.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1999 &ndash; 2001</div>
+          <div class="tl-text">El Comité de Basilea (BCBS) eleva el riesgo operacional a categoría propia, con herramientas y estructura de gestión independientes.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2008 &ndash; 2009</div>
+          <div class="tl-text">Tras la crisis financiera, multas regulatorias por malas prácticas comerciales y manipulación de tasas disparan las pérdidas operacionales, que se mantienen altas desde entonces.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Hoy</div>
+          <div class="tl-text">Nueva tecnología, más datos y nuevos modelos de negocio exigen pasar de controles cualitativos manuales a una gestión más focalizada, eficiente e integrada a la toma de decisiones del negocio.</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num" data-count="35000">0</div>
+          <div class="stat-label">horas de investigación eliminadas por un banco global al aplicar machine learning para corregir fallas de calidad de datos en la detección de lavado de activos.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="20000">0</div>
+          <div class="stat-label">empleados de la fuerza comercial de un banco norteamericano monitoreados con analítica avanzada para detectar anomalías de conducta antes de que escalaran.</div>
+        </div>
+      </div>
+
+      <div class="note-box"><strong>Idea central:</strong> la adopción de nuevas tecnologías y datos no solo responde a la evolución del entorno de riesgo: es en sí misma una oportunidad para mejorar la propia gestión del riesgo operacional.</div>
+    </section>
+
+    <!-- B. DIFICULTADES -->
+    <section class="panel" id="panelB">
+      <h2 class="panel-title">b) Dificultades</h2>
+      <p class="panel-intro">Aun con avances importantes, gestionar el riesgo operacional sigue siendo intrínsecamente difícil, por razones que le son propias frente al riesgo financiero.</p>
+
+      <div class="grid-cards">
+        <div class="card">
+          <div class="idx">01</div>
+          <h3>Mayor complejidad</h3>
+          <p>A diferencia del riesgo de crédito o de mercado, el riesgo operacional involucra docenas de tipos de riesgo distintos entre sí.</p>
+        </div>
+        <div class="card">
+          <div class="idx">02</div>
+          <h3>Alcance casi total</h3>
+          <p>Exige supervisión y transparencia sobre prácticamente todos los procesos y actividades de la organización, no solo un área puntual.</p>
+        </div>
+        <div class="card">
+          <div class="idx">03</div>
+          <h3>Fronteras difusas</h3>
+          <p>Los límites entre la función de riesgo operacional y otras áreas de control &mdash;cumplimiento, crimen financiero, ciberriesgo, riesgo de TI&mdash; siguen siendo poco claros.</p>
+        </div>
+        <div class="card">
+          <div class="idx">04</div>
+          <h3>Difícil de medir</h3>
+          <p>Hasta hace poco, era mucho menos medible y gestionable con datos y límites reconocidos que el riesgo financiero tradicional.</p>
+        </div>
+      </div>
+
+      <div class="note-box"><strong>Un frente que se complica:</strong> la digitalización reduce errores humanos tradicionales pero crea nuevos riesgos de cambio; las alianzas fintech abren ciberriesgos y puntos únicos de falla; y el uso de inteligencia artificial plantea sesgos de decisión y dilemas éticos sobre el uso de datos de clientes.</div>
+    </section>
+
+    <!-- C. GESTIÓN DEL RIESGO -->
+    <section class="panel" id="panelC">
+      <h2 class="panel-title">c) ¿Cómo es la gestión del riesgo?</h2>
+      <p class="panel-intro">Los bancos líderes están abandonando el enfoque de "espejo retrovisor" &mdash;miles de controles cualitativos reactivos&mdash; y evolucionando la disciplina en cuatro frentes simultáneos.</p>
+
+      <div class="pillars">
+        <details class="pillar" open>
+          <summary>
+            <span class="pillar-num">1</span>
+            <span class="pillar-title">Segunda línea como socio estratégico del negocio</span>
+            <span class="chev">+</span>
+          </summary>
+          <div class="pillar-body">
+            <ul>
+              <li>Mapear procesos, riesgos y controles de punta a punta, con foco en la automatización frente al trabajo manual.</li>
+              <li>Identificar los puntos donde cada proceso depende de la tecnología.</li>
+              <li>Monitorear riesgos y controles en tiempo real siempre que sea posible.</li>
+              <li>Vincular la planeación de recursos a lo que revela el monitoreo de procesos.</li>
+              <li>Reforzar la conducta esperada mediante formación, desempeño e incentivos, y habilitar canales de retroalimentación y gestión del cambio.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pillar">
+          <summary>
+            <span class="pillar-num">2</span>
+            <span class="pillar-title">Detección basada en datos y analítica en tiempo real</span>
+            <span class="chev">+</span>
+          </summary>
+          <div class="pillar-body">
+            <ul>
+              <li>Reemplaza autoevaluaciones subjetivas por indicadores de riesgo en tiempo real y herramientas analíticas dirigidas.</li>
+              <li>Aplicaciones concretas: lavado de activos, conducta comercial, ciberriesgo, fraude, calidad de procesos y riesgo de terceros.</li>
+              <li>El reto no es menor: exige superar barreras de agregación de datos y construir capacidades analíticas a escala.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pillar">
+          <summary>
+            <span class="pillar-num">3</span>
+            <span class="pillar-title">Talento especializado por tipo de riesgo</span>
+            <span class="chev">+</span>
+          </summary>
+          <div class="pillar-body">
+            <ul>
+              <li>Ciberriesgo: perfiles con trasfondo en ciberseguridad y seniority para dialogar con negocio y tecnología.</li>
+              <li>Fraude: exgerentes de tecnología y profesionales de ciberseguridad, idealmente con analítica.</li>
+              <li>Conducta: exsupervisores de línea y traders que entienden cómo se puede "jugar" con el sistema en cada unidad de negocio.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pillar">
+          <summary>
+            <span class="pillar-num">4</span>
+            <span class="pillar-title">Gestión de los riesgos del factor humano</span>
+            <span class="chev">+</span>
+          </summary>
+          <div class="pillar-body">
+            <ul>
+              <li>Se priorizan los grupos de la organización con mayor riesgo desproporcionado: mala conducta, errores con alto impacto regulatorio y fraude interno.</li>
+              <li>Los "modos de falla" se ordenan en un mapa de calor: intención maliciosa, falta de respeto a las reglas, falta de competencia y fuga de talento crítico.</li>
+              <li>De ahí se derivan programas de intervención: monitoreo, formación, gestión de consecuencias e incentivos ajustados.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- D. RECOMENDACIONES -->
+    <section class="panel" id="panelD">
+      <h2 class="panel-title">d) Recomendaciones</h2>
+      <p class="panel-intro">Lectura del caso aplicada a una hoja de ruta accionable para una función de riesgo operacional que quiera dejar de ser reactiva.</p>
+
+      <div class="reco-list">
+        <div class="reco"><span class="mark"></span><p><strong>Abandonar el enfoque retrovisor.</strong> Migrar de miles de controles cualitativos manuales hacia una gestión de riesgo basada en datos y evidencia.</p></div>
+        <div class="reco"><span class="mark"></span><p><strong>Mapear antes de automatizar.</strong> Documentar procesos, riesgos y controles de punta a punta antes de invertir en nuevas herramientas.</p></div>
+        <div class="reco"><span class="mark"></span><p><strong>Invertir en indicadores en tiempo real.</strong> Priorizar analítica dirigida por tipo de riesgo (AML, fraude, conducta, ciberriesgo) sobre autoevaluaciones periódicas.</p></div>
+        <div class="reco"><span class="mark"></span><p><strong>Formar talento especializado.</strong> Reclutar y desarrollar perfiles técnicos por categoría de riesgo, no solo generalistas de control.</p></div>
+        <div class="reco"><span class="mark"></span><p><strong>No descuidar el factor humano.</strong> Usar mapas de calor para priorizar intervención sobre los grupos de mayor exposición conductual.</p></div>
+        <div class="reco"><span class="mark"></span><p><strong>Integrar el reporte al gobierno corporativo.</strong> Conectar el reporte de riesgo operacional con el reporte ejecutivo y de junta directiva.</p></div>
+        <div class="reco"><span class="mark"></span><p><strong>Posicionar la función como socio, no como policía.</strong> Pasar de reportar incidentes a participar en el diseño de nuevos productos e infraestructura.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="team-box">
+      <span class="eyebrow"><span class="dot"></span>e) Elaborado por</span>
+      <div class="team-names">
+        Yordan Calao Macea
+      </div>
+    </div>
+    <div class="cite">
+      Eceiza, J., Kristensen, I., Krivin, D., Samandari, H. &amp; White, O. (2020, abril). The future of operational-risk management in financial services. McKinsey &amp; Company. Recuperado de https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/the-future-of-operational-risk-management-in-financial-services
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      if (btn.dataset.target === 'panelA') runCounters();
+    });
+  });
+
+  // Console toggle
+  const legacyBtn = document.getElementById('stateLegacy');
+  const nextBtn = document.getElementById('stateNext');
+  const rows = document.getElementById('rows');
+  const metrics = document.querySelectorAll('.metric');
+
+  function setMode(mode){
+    const isNext = mode === 'next';
+    legacyBtn.setAttribute('aria-pressed', String(!isNext));
+    nextBtn.setAttribute('aria-pressed', String(isNext));
+    rows.classList.toggle('mode-next', isNext);
+    rows.classList.toggle('mode-legacy', !isNext);
+    metrics.forEach(m => { m.textContent = isNext ? m.dataset.next : m.dataset.legacy; });
+  }
+  legacyBtn.addEventListener('click', () => setMode('legacy'));
+  nextBtn.addEventListener('click', () => setMode('next'));
+
+  // Counter animation for stat cards
+  let countersRan = false;
+  function runCounters(){
+    if (countersRan) return;
+    countersRan = true;
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 900;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('es-CO');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  runCounters();
+</script>
+
+</body>
+</html>
